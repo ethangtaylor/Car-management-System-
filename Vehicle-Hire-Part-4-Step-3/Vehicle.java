@@ -1,0 +1,90 @@
+import java.util.*;
+import java.io.*;
+import java.awt.*;
+/**
+ * Write a description of class Vehicle here.
+ *
+ * @author (your name)
+ * @version (a version number or a date)
+ */
+public class Vehicle
+{
+    // instance variables - replace the example below with your own
+    private String group;
+    private String vehID;
+    private String regNo;
+    private String make;
+    private String model;
+    private boolean airCon;
+    private double engineSize;
+    private String fuelType;
+    private String gearbox;
+    private String transmission;
+    private int mileage;
+    private String dateFirstRegistered;
+   
+    public void readData(Scanner scanner)
+    {
+        group = scanner.next().trim();
+        vehID = scanner.next().trim();
+        regNo = scanner.next().trim();
+        make = scanner.next().trim();
+        model = scanner.next().trim();
+        airCon = Boolean.parseBoolean(scanner.next().trim()); // potential format exception
+        engineSize = Double.parseDouble(scanner.next().trim());
+        fuelType = scanner.next().trim();
+        gearbox = scanner.next().trim();
+        transmission = scanner.next().trim();
+        mileage = Integer.parseInt(scanner.next().trim());
+        dateFirstRegistered = scanner.next().trim();
+    }
+   
+   
+    /**
+     * Returns Group
+     */
+    public String getGroup()
+    {
+        return group;
+    }
+   
+    /**
+     * Returns Vehicle ID
+     */
+    public String getVehID()
+    {
+        return vehID;
+    }
+   
+    /**
+     * Returns regNo
+     */
+    public String getRegNo()
+    {
+        return regNo;
+    }
+   
+    /**
+     * Returns make
+     */
+    public String getMake()
+    {
+        return make;
+    }
+   
+    public void printDetails()
+    {
+        System.out.println(make + " " + model + " Group: " + group + " Vehicle Id: " + vehID);
+        if(airCon)
+        {
+            System.out.println("Air conditioning/Climate Control: Yes");
+        }
+        else{
+            System.out.println("Air conditioning/Climate Control: No");
+        }
+        System.out.println("Engine Size:" + engineSize + " Fuel: " + fuelType);
+        System.out.println("Gearbox: " + gearbox + " Transmission: " + transmission);
+        System.out.println("Mileage: " + mileage + "Date first registered: " + dateFirstRegistered);
+    }
+   
+}
